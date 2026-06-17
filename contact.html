@@ -74,10 +74,13 @@ section { position: relative; }
   width: 100%; padding: 14px 16px; border: 1.5px solid var(--grey-300); border-radius: 4px; font-family: inherit; font-size: 15px; color: #111; background: white; transition: border-color 0.2s;
 }
 .form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: none; border-color: var(--stays-blue); }
+.form-row input.is-invalid, .form-row select.is-invalid, .form-row textarea.is-invalid { border-color: #cc3344; }
 .form-row textarea { resize: vertical; min-height: 120px; }
 .form-row .req { color: var(--stays-orange); }
-.radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
-.radio-group label { display: inline-flex; align-items: center; padding: 10px 18px; border: 1.5px solid var(--grey-300); border-radius: 999px; cursor: pointer; font-size: 13px; letter-spacing: 0.5px; text-transform: none; font-weight: 500; color: #111; transition: all 0.2s; margin: 0; }
+.field-error { display: none; font-size: 12px; color: #cc3344; margin-top: 6px; line-height: 1.4; }
+.field-error.visible { display: block; }
+.radio-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.radio-group label { display: inline-flex; align-items: center; justify-content: center; padding: 14px 20px; min-height: 48px; width: 100%; border: 1.5px solid var(--grey-300); border-radius: 999px; cursor: pointer; font-size: 13px; letter-spacing: 0.5px; text-transform: none; font-weight: 500; color: #111; transition: all 0.2s; margin: 0; white-space: nowrap; }
 .radio-group label:hover { border-color: var(--stays-blue); }
 .radio-group input[type="radio"] { margin-right: 8px; }
 .form-submit { width: 100%; padding: 18px; background: var(--stays-blue); color: white; border: none; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 16px; }
@@ -94,6 +97,8 @@ section { position: relative; }
 .direct-card h4 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 16px; }
 .direct-card p { font-size: 16px; color: #111; line-height: 1.5; font-weight: 500; }
 .direct-card p.small { font-size: 14px; color: var(--grey-700); margin-top: 4px; }
+.direct-card a { color: inherit; text-decoration: none; }
+.direct-card a:hover { color: var(--stays-blue); }
 
 /* HOURS */
 .hours { padding: 80px 48px; background: var(--stays-cream); text-align: center; }
@@ -123,11 +128,13 @@ section { position: relative; }
 .footer { background: var(--black-900); color: white; padding: 60px 48px 32px; }
 .footer-content { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid #222; align-items: start; }
 .footer-brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-.footer-logo-wrap { display: flex; align-items: center; gap: 16px; }
-.footer-logo-wrap .logo img { height: 32px; width: auto; filter: brightness(0) invert(1); }
+.footer-logo-wrap .logo { display: flex; text-decoration: none; }
+.footer-logo-wrap .logo img { height: 52px; width: auto; filter: brightness(0) invert(1); }
 .footer-brand p { font-size: 15px; opacity: 0.6; font-weight: 500; }
 .footer-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; color: var(--stays-light-blue); }
-.footer-col li { list-style: none; font-size: 13px; margin-bottom: 10px; opacity: 0.65; }
+.footer-col li { list-style: none; font-size: 13px; margin-bottom: 10px; }
+.footer-col a { color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: var(--stays-light-blue); }
 .footer-bottom { max-width: 1280px; margin: 28px auto 0; display: flex; justify-content: space-between; font-size: 11px; opacity: 0.4; letter-spacing: 1px; text-transform: uppercase; }
 
 .wf-close { position: absolute; top: 6px; right: 8px; cursor: pointer; background: none; border: none; color: white; opacity: 0.5; font-size: 14px; }
@@ -148,6 +155,7 @@ section { position: relative; }
   .hero, .pathways, .form-section, .direct, .hours, .outro, .footer { padding-left: 24px; padding-right: 24px; padding-top: 80px; padding-bottom: 80px; }
   .hero h1 { font-size: 44px; }
   .form-row.cols-2 { grid-template-columns: 1fr; }
+  .radio-group { grid-template-columns: 1fr; }
   .footer-content { grid-template-columns: 1fr; gap: 40px; }
   .hours-item { border-right: none; border-bottom: 1px solid var(--grey-300); }
   .hours-item:last-child { border-bottom: none; }
@@ -208,45 +216,50 @@ section { position: relative; }
       <h2>Tell us about you.<br>We'll take it from there.</h2>
       <p>Selected a pathway above? It will pre-fill below. We respond within one business day.</p>
     </div>
-    <div class="form-card">
+    <form class="form-card" id="contact-form" novalidate>
       <div class="form-row cols-2">
         <div>
-          <label>Full Name <span class="req">*</span></label>
-          <input type="text" placeholder="Your name">
+          <label for="full-name">Full Name <span class="req">*</span></label>
+          <input type="text" id="full-name" name="full-name" placeholder="Your name" required minlength="2" autocomplete="name">
+          <span class="field-error" id="full-name-error"></span>
         </div>
         <div>
-          <label>Phone <span class="req">*</span></label>
-          <input type="tel" placeholder="+20...">
+          <label for="phone">Phone <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="+20 100 000 0000" required autocomplete="tel">
+          <span class="field-error" id="phone-error"></span>
         </div>
       </div>
       <div class="form-row">
-        <label>Email <span class="req">*</span></label>
-        <input type="email" placeholder="you@email.com">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
+        <span class="field-error" id="email-error"></span>
       </div>
       <div class="form-row">
-        <label>I am a <span class="req">*</span></label>
-        <select>
-          <option>— Select —</option>
-          <option>Company / Brand</option>
-          <option>Investor</option>
-          <option>Other</option>
+        <label for="client-type">I am a <span class="req">*</span></label>
+        <select id="client-type" name="client-type" required>
+          <option value="">— Select —</option>
+          <option value="company">Company / Brand</option>
+          <option value="investor">Investor</option>
+          <option value="other">Other</option>
         </select>
+        <span class="field-error" id="client-type-error"></span>
       </div>
       <div class="form-row">
-        <label>What are you looking for? <span class="req">*</span></label>
-        <textarea placeholder="Tell us your goal, location preference, and timeline if you have one."></textarea>
+        <label for="message">What are you looking for? <span class="req">*</span></label>
+        <textarea id="message" name="message" placeholder="Tell us your goal, location preference, and timeline if you have one." required minlength="10"></textarea>
+        <span class="field-error" id="message-error"></span>
       </div>
       <div class="form-row">
         <label>Preferred Contact Method</label>
         <div class="radio-group">
-          <label><input type="radio" name="contact" checked> WhatsApp</label>
-          <label><input type="radio" name="contact"> Phone Call</label>
-          <label><input type="radio" name="contact"> Email</label>
+          <label><input type="radio" name="contact" value="whatsapp" checked> WhatsApp</label>
+          <label><input type="radio" name="contact" value="phone"> Phone Call</label>
+          <label><input type="radio" name="contact" value="email"> Email</label>
         </div>
       </div>
-      <button type="button" class="form-submit">Start the Conversation →</button>
+      <button type="submit" class="form-submit">Start the Conversation →</button>
       <p class="form-privacy">Your information stays with us — and only with us.</p>
-    </div>
+    </form>
   </div>
 </section>
 
@@ -267,13 +280,13 @@ section { position: relative; }
     <div class="direct-card">
       <div class="icon-placeholder">📞</div>
       <h4>Call Us</h4>
-      <p>+20 100 226 8186</p>
+      <p><a href="tel:+201002268186">+20 100 226 8186</a></p>
       <p class="small">WhatsApp & Phone</p>
     </div>
     <div class="direct-card">
       <div class="icon-placeholder">✉</div>
       <h4>Email Us</h4>
-      <p>hello@stays-egy.com</p>
+      <p><a href="mailto:hello@stays-egy.com">hello@stays-egy.com</a></p>
       <p class="small">[ confirm before publish ]</p>
     </div>
   </div>
@@ -320,21 +333,21 @@ section { position: relative; }
   <div class="footer-content">
     <div class="footer-brand">
       <div class="footer-logo-wrap">
-        <span class="logo"><img src="assets/logo.webp" alt="Stays Logo"></span>
+        <a href="index.html" class="logo"><img src="assets/logo.webp" alt="Stays Logo"></a>
       </div>
       <p>Move. Choose. Stay.</p>
     </div>
     <div class="footer-col">
       <h5>Services</h5>
-      <ul><li>Primary Commercial</li><li>Brokerage Commercial</li></ul>
+      <ul><li><a href="services.html#primary-commercial">Primary Commercial</a></li><li><a href="services.html#brokerage-commercial">Brokerage Commercial</a></li></ul>
     </div>
     <div class="footer-col">
       <h5>Company</h5>
-      <ul><li>About</li><li>Coverage</li><li>Developer Network</li><li>Contact</li></ul>
+      <ul><li><a href="about.html">About</a></li><li><a href="index.html#coverage">Coverage</a></li><li><a href="index.html#developers">Developer Network</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
     <div class="footer-col">
       <h5>Visit</h5>
-      <ul><li>Building 289</li><li>Espaces — South Teseen</li><li>+20 100 226 8186</li><li>stays-egy.com</li></ul>
+      <ul><li><a href="https://maps.google.com/?q=Building+289+Espaces+South+Teseen+New+Cairo" target="_blank" rel="noopener">Building 289</a></li><li><a href="https://maps.google.com/?q=Building+289+Espaces+South+Teseen+New+Cairo" target="_blank" rel="noopener">Espaces — South Teseen</a></li><li><a href="tel:+201002268186">+20 100 226 8186</a></li><li><a href="https://stays-egy.com" target="_blank" rel="noopener">stays-egy.com</a></li></ul>
     </div>
   </div>
   <div class="footer-bottom">
@@ -342,6 +355,89 @@ section { position: relative; }
     <span>One seamless experience across every step</span>
   </div>
 </footer>
+
+<script>
+(function () {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  function normalizePhone(value) {
+    return value.replace(/[\s\-().]/g, '');
+  }
+
+  function isValidPhone(value) {
+    const digits = normalizePhone(value);
+    return /^(\+?20)?1[0125]\d{8}$/.test(digits) || /^\+?\d{10,15}$/.test(digits);
+  }
+
+  const fields = {
+    'full-name': {
+      validate: (el) => el.value.trim().length >= 2,
+      message: 'Please enter your full name.'
+    },
+    phone: {
+      validate: (el) => isValidPhone(el.value),
+      message: 'Enter a valid phone number (e.g. +20 100 226 8186).'
+    },
+    email: {
+      validate: (el) => emailRegex.test(el.value.trim()),
+      message: 'Enter a valid email address.'
+    },
+    'client-type': {
+      validate: (el) => el.value !== '',
+      message: 'Please select who you are.'
+    },
+    message: {
+      validate: (el) => el.value.trim().length >= 10,
+      message: 'Please tell us a bit more (at least 10 characters).'
+    }
+  };
+
+  function setFieldState(id, isValid, message) {
+    const input = document.getElementById(id);
+    const error = document.getElementById(id + '-error');
+    if (!input || !error) return;
+
+    input.classList.toggle('is-invalid', !isValid);
+    error.textContent = message || '';
+    error.classList.toggle('visible', !isValid && !!message);
+  }
+
+  function validateField(id) {
+    const config = fields[id];
+    const input = document.getElementById(id);
+    if (!config || !input) return true;
+
+    const isValid = config.validate(input);
+    setFieldState(id, isValid, isValid ? '' : config.message);
+    return isValid;
+  }
+
+  Object.keys(fields).forEach((id) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.addEventListener('blur', () => validateField(id));
+    input.addEventListener('input', () => {
+      if (input.classList.contains('is-invalid')) validateField(id);
+    });
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const allValid = Object.keys(fields).every((id) => validateField(id));
+    if (!allValid) {
+      const firstInvalid = Object.keys(fields).find((id) => !validateField(id));
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
+    form.reset();
+    Object.keys(fields).forEach((id) => setFieldState(id, true, ''));
+    alert('Thank you — we\'ll be in touch within one business day.');
+  });
+})();
+</script>
 
 </body>
 </html>
