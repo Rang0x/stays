@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stays — Home Wireframe</title>
+  <link rel="icon" href="Assets/logo.jpeg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --stays-blue: #0531C2;
+      --stays-orange: #FF4502;
+      --stays-cream: #F9F6EA;
+      --stays-yellow: #EEDD06;
+      --stays-light-blue: #6699FF;
+      --stays-purple: #8753FB;
+      --grey-100: #f5f5f5;
+      --grey-200: #e5e5e5;
+      --grey-300: #d4d4d4;
+      --grey-500: #737373;
+      --grey-700: #404040;
+      --black-900: #0a0a0a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: #111;
+      line-height: 1.5;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    section {
+      position: relative;
+    }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: white;
+      border-bottom: 1px solid var(--grey-200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--stays-blue);
+    }
+
+    .nav-links a.active {
+      color: var(--stays-blue);
+      font-weight: 600;
+    }
+
+    .nav-cta {
+      background: var(--stays-blue);
+      color: white !important;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #0426a0;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background: var(--stays-blue);
+      color: white;
+      padding: 110px 48px 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 18px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 18px),
+        linear-gradient(180deg, #0426a0 0%, var(--stays-blue) 100%);
+    }
+
+    .hero-img-tag {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      padding: 6px 14px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      opacity: 0.85;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 6.5vw, 92px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -2.5px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      max-width: 1100px;
+    }
+
+    .hero p.lead {
+      font-size: 19px;
+      font-weight: 400;
+      max-width: 720px;
+      margin-bottom: 44px;
+      opacity: 0.92;
+      line-height: 1.55;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--stays-blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--stays-cream);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ---------- STATS ---------- */
+    .stats {
+      background: var(--stays-cream);
+      padding: 56px 48px;
+    }
+
+    .stats-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .stat {
+      text-align: center;
+      flex: 0 1 240px;
+    }
+
+    .stat .num {
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 800;
+      color: var(--stays-blue);
+      line-height: 1;
+      letter-spacing: -2.5px;
+    }
+
+    .stat .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--grey-700);
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* ---------- INTRO ---------- */
+    .intro {
+      padding: 120px 48px;
+      background: white;
+    }
+
+    .intro-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--stays-blue);
+      margin-bottom: 20px;
+    }
+
+    .intro-grid h2 {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1.8px;
+      text-transform: uppercase;
+    }
+
+    .intro-body p {
+      font-size: 17px;
+      margin-bottom: 18px;
+      color: var(--grey-700);
+      line-height: 1.65;
+    }
+
+    .intro-body strong {
+      color: #111;
+      font-weight: 700;
+    }
+
+    /* ---------- SERVICES ---------- */
+    .services {
+      background-color: var(--stays-blue);
+      color: white;
+      padding: 120px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background-image: url('assets/ChatGPT Image May 13, 2026, 12_32_03 PM.png');
+      background-repeat: repeat;
+      background-size: cover;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: screen;
+      filter: brightness(1.2) contrast(1.1);
+    }
+
+    .services-header,
+    .services-grid {
+      position: relative;
+      z-index: 1;
+    }
+
+    .services-header {
+      max-width: 1280px;
+      margin: 0 auto 64px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+
+    .services-header h2 {
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -2.5px;
+      text-transform: uppercase;
+    }
+
+    .services-header p {
+      font-size: 17px;
+      opacity: 0.85;
+      line-height: 1.55;
+    }
+
+    .services-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 40px;
+      border-radius: 4px;
+      transition: all 0.25s;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .service-card.featured {
+      background: var(--stays-orange);
+      border-color: var(--stays-orange);
+    }
+
+    .service-card.featured:hover {
+      background: #e63d00;
+    }
+
+    .service-card .service-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+      display: block;
+      opacity: 0.75;
+    }
+
+    .service-card h3 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.6px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .service-card p.lede {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      opacity: 0.92;
+    }
+
+    .service-card .promise {
+      font-style: italic;
+      font-size: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 18px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .service-card a {
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-bottom: 1px solid white;
+      padding-bottom: 4px;
+    }
+
+    /* ---------- WHY STAYS ---------- */
+    .why {
+      padding: 120px 48px;
+      background: var(--stays-cream);
+    }
+
+    .why-header {
+      max-width: 1100px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .why-header h2 {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1.8px;
+      text-transform: uppercase;
+      margin: 0 auto;
+    }
+
+    .why-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--grey-300);
+    }
+
+    .why-cell {
+      background: var(--stays-cream);
+      padding: 48px 40px;
+    }
+
+    .why-cell h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--stays-blue);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .why-cell p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--grey-700);
+    }
+
+    .why-pullquote {
+      max-width: 1000px;
+      margin: 80px auto 0;
+      text-align: center;
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.3;
+      letter-spacing: -0.5px;
+      color: var(--stays-blue);
+    }
+
+    /* ---------- COVERAGE ---------- */
+    .coverage {
+      padding: 120px 48px;
+      background: white;
+    }
+
+    .coverage-header {
+      max-width: 1280px;
+      margin: 0 auto 56px;
+    }
+
+    .coverage-header h2 {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -1.8px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .coverage-grid {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 64px;
+    }
+
+    .coverage h3 {
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--stays-blue);
+    }
+
+    .coverage h3.commercial {
+      color: var(--stays-orange);
+      border-bottom-color: var(--stays-orange);
+    }
+
+    .coverage ul {
+      list-style: none;
+    }
+
+    .coverage li {
+      font-size: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--grey-200);
+      color: var(--grey-700);
+      font-weight: 500;
+    }
+
+    /* ---------- DEVELOPERS ---------- */
+    .developers {
+      padding: 100px 48px;
+      background: var(--grey-100);
+      text-align: center;
+    }
+
+    .developers .section-eyebrow {
+      display: block;
+    }
+
+    .developers h2 {
+      font-size: clamp(32px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .developers>p {
+      font-size: 16px;
+      color: var(--grey-700);
+      max-width: 700px;
+      margin: 0 auto 56px;
+      line-height: 1.6;
+    }
+
+    .developer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .developer-logo {
+      background: white;
+      border: 1px solid var(--grey-200);
+      aspect-ratio: 3/2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .developer-logo:hover {
+      border-color: var(--stays-blue);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      transform: translateY(-4px);
+    }
+
+    .developer-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: grayscale(1) opacity(0.6);
+      transition: all 0.3s ease;
+    }
+
+    .developer-logo:hover img {
+      filter: grayscale(0) opacity(1);
+    }
+
+    /* ---------- PROCESS ---------- */
+    .process {
+      padding: 120px 48px;
+      background: white;
+    }
+
+    .process-header {
+      max-width: 1280px;
+      margin: 0 auto 56px;
+    }
+
+    .process-header h2 {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -1.8px;
+      line-height: 1;
+    }
+
+    .process-header p {
+      font-size: 17px;
+      color: var(--grey-700);
+      margin-top: 18px;
+      max-width: 600px;
+    }
+
+    .process-steps {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 2px solid var(--stays-blue);
+    }
+
+    .process-step {
+      padding: 36px 28px 28px 0;
+      border-right: 1px solid var(--grey-200);
+      padding-right: 28px;
+    }
+
+    .process-step:last-child {
+      border-right: none;
+    }
+
+    .process-step .step-num {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--stays-blue);
+      line-height: 1;
+      margin-bottom: 28px;
+      letter-spacing: -2px;
+    }
+
+    .process-step h4 {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .process-step p {
+      font-size: 14px;
+      color: var(--grey-700);
+      line-height: 1.6;
+    }
+
+    /* ---------- TESTIMONIALS PLACEHOLDER ---------- */
+    .testimonials {
+      padding: 80px 48px;
+      background: var(--stays-cream);
+    }
+
+    .testimonials .placeholder-note {
+      background: white;
+      border: 2px dashed var(--grey-300);
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 64px 40px;
+      color: var(--grey-500);
+      text-align: center;
+    }
+
+    .testimonials .placeholder-note p {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ---------- PATHWAYS ---------- */
+    .pathways {
+      padding: 120px 48px;
+      background: var(--stays-blue);
+      color: white;
+    }
+
+    .pathways-header {
+      max-width: 1100px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .pathways-header h2 {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -1.8px;
+      line-height: 1.05;
+      margin: 0 auto;
+    }
+
+    .pathways-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .pathway-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 36px;
+      border-radius: 4px;
+      transition: all 0.25s;
+    }
+
+    .pathway-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .pathway-card.featured {
+      background: var(--stays-orange);
+      border-color: var(--stays-orange);
+    }
+
+    .pathway-card.featured:hover {
+      background: #e63d00;
+    }
+
+    .pathway-card h4 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+    }
+
+    .pathway-card p {
+      font-size: 14px;
+      margin-bottom: 22px;
+      opacity: 0.92;
+      line-height: 1.55;
+    }
+
+    .pathway-card a {
+      color: white;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid white;
+      padding-bottom: 4px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: var(--black-900);
+      color: white;
+      padding: 60px 48px 32px;
+    }
+
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 56px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid #222;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-logo-wrap .logo img {
+      height: 32px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-brand p {
+      font-size: 15px;
+      opacity: 0.6;
+      font-weight: 500;
+    }
+
+    .footer-col h5 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      color: var(--stays-light-blue);
+    }
+
+    .footer-col li {
+      list-style: none;
+      font-size: 13px;
+      margin-bottom: 10px;
+      opacity: 0.65;
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.4;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .wf-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: white;
+      opacity: 0.5;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav {
+        padding: 16px 32px;
+      }
+
+      .wf-annotation {
+        left: 32px;
+      }
+
+      .nav-links {
+        gap: 24px;
+      }
+
+      .hero,
+      .intro,
+      .services,
+      .why,
+      .coverage,
+      .developers,
+      .process,
+      .testimonials,
+      .pathways,
+      .footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .intro-grid,
+      .services-header,
+      .coverage-grid,
+      .pathways-grid,
+      .services-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step {
+        border-right: none;
+        border-bottom: 1px solid var(--grey-200);
+        padding: 32px 0;
+      }
+
+      .developer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 56px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 16px 24px;
+      }
+
+      .wf-annotation {
+        left: 24px;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero,
+      .intro,
+      .services,
+      .why,
+      .coverage,
+      .developers,
+      .process,
+      .testimonials,
+      .pathways,
+      .footer {
+        padding-left: 24px;
+        padding-right: 24px;
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .developer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.webp" alt="Stays Logo">
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <!-- 01 — HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <!--<div class="hero-img-tag">[ Background image — Commercial tower / interior shot ]</div>-->
+    <div class="hero-content">
+      <div class="eyebrow">Egypt's Commercial Real Estate — Represented Properly</div>
+      <h1>The right commercial space. Sourced, negotiated, and secured.</h1>
+      <p class="lead">Stays represents companies, brands, and investors across Egypt's commercial real estate market —
+        direct with developers, and across the full brokerage landscape. One team, from brief to keys.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-primary">Start the conversation</a>
+        <a href="#" class="btn btn-secondary">See how we work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — STATS -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="num">200+</div>
+        <div class="label">Closed Deals</div>
+      </div>
+      <div class="stat">
+        <div class="num">6</div>
+        <div class="label">Years of Commercial Consultancy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — INTRO / WHO WE ARE -->
+  <section class="intro">
+    <div class="intro-grid">
+      <div>
+        <div class="section-eyebrow">Who We Are</div>
+        <h2>Built to be different. On purpose.</h2>
+      </div>
+      <div class="intro-body">
+        <p>Real estate in Egypt is everywhere. Finding the right commercial space — through the right channel, with
+          someone who actually knows what they're talking about — is rare.</p>
+        <p>The market is split between developers pushing units, brokers chasing commissions, and property managers who
+          only take what's already ready. No one is looking at the full picture. No one is staying in the relationship
+          past the transaction.</p>
+        <p><strong>Stays was built to be different.</strong></p>
+        <p>We're a commercial property consultancy operating across both the primary market (direct from developers) and brokerage. One team handling sourcing, comparison, negotiation, and closing — for the administrative, retail, and commercial space your business actually needs.</p>
+        <p><strong>Two service lines. One team.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — SERVICES -->
+  <section class="services">
+    <div class="services-header">
+      <h2>Two service lines.<br>One team.</h2>
+      <p>Built around how serious clients actually need to operate — not how the market is used to selling.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">SERVICE 01</span>
+        <h3>Primary Commercial</h3>
+        <p class="lede">We help businesses, brands, and investors find administrative offices, retail units, and
+          commercial spaces directly from Egypt's leading developers.</p>
+        <div class="promise">The right space, built for how you actually operate.</div>
+        <a href="#">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">SERVICE 02</span>
+        <h3>Brokerage Commercial</h3>
+        <p class="lede">We connect companies and brands with available commercial and administrative spaces across the
+          secondary market — sourcing, comparing, negotiating, and closing on your behalf.</p>
+        <div class="promise">The right deal, without doing it alone.</div>
+        <a href="#">Learn more →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — WHY STAYS -->
+  <section class="why">
+    <div class="why-header">
+      <div class="section-eyebrow">Why Stays</div>
+      <h2>What makes Stays different from everything else out there.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-cell">
+        <h4>vs. A Traditional Broker</h4>
+        <p>A broker's job ends at the sale. Ours begins there. We stay invested in what happens to your property after
+          the keys change hands.</p>
+      </div>
+      <div class="why-cell">
+        <h4>vs. A Developer's Sales Office</h4>
+        <p>A developer's team sells their own projects. We have no loyalty to a single project — only to finding the
+          right fit for you.</p>
+      </div>
+      <div class="why-cell">
+        <h4>vs. A Property Manager</h4>
+        <p>Most managers take units already set up and ready. We take raw investment decisions and build them into
+          performing assets from the ground up.</p>
+      </div>
+      <div class="why-cell">
+        <h4>vs. Doing It Yourself</h4>
+        <p>Sourcing, comparing, negotiating, and managing a property alone means time you don't have and expertise that
+          takes years to build. We remove that burden entirely.</p>
+      </div>
+    </div>
+    <div class="why-pullquote">"We're not a service you use once. We're a system that works for you continuously."</div>
+  </section>
+
+  <!-- 06 — COVERAGE -->
+  <section class="coverage">
+    <div class="coverage-header">
+      <div class="section-eyebrow">Our Reach</div>
+      <h2>Where we operate.</h2>
+    </div>
+    <div class="coverage-grid">
+      <div>
+        <h3 class="commercial">Commercial & Admin Coverage</h3>
+        <ul>
+          <li>New Cairo Business Districts</li>
+          <li>Sheikh Zayed Office Parks</li>
+          <li>New Capital Central Business District</li>
+          <li>North Coast Commercial Hubs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — DEVELOPERS -->
+  <section class="developers">
+    <div class="section-eyebrow">Our Developer Network</div>
+    <h2>Direct access to Egypt's leading developers.</h2>
+    <p>200+ closed deals for different investors, companies, and brands searching for the suitable Administrative space or prime located retail.</p>
+    <p>6 Years of experienced commercial property consultants.</p>
+    <div class="developer-grid">
+      <div class="developer-logo"><img src="assets/mv.jpg" alt="Mountain View"></div>
+      <div class="developer-logo"><img src="assets/hyde.png" alt="Hyde Park"></div>
+      <div class="developer-logo"><img src="assets/SODIC.png" alt="SODIC"></div>
+      <div class="developer-logo"><img src="assets/ذا-واتر-واي-للتطوير-العقاري-The-Waterway-Developments-1-rn2u81yp4ihy8t9un385043ji5lv4wbewf2o4kcnwg.webp" alt="The Waterway"></div>
+      <div class="developer-logo"><img src="assets/misr-italia-r75h0achqeu9s1wkxjju97pjgcwufu9q1914ik2680.webp" alt="Misr Italia"></div>
+      <div class="developer-logo"><img src="assets/HAP-Company.jpeg" alt="Hassan Allam Properties"></div>
+      <div class="developer-logo"><img src="assets/mobco.jfif" alt="Mobco"></div>
+      <div class="developer-logo"><img src="assets/urban.webp" alt="Urban Lanes"></div>
+      <div class="developer-logo"><img src="assets/markez.avif" alt="Marakez"></div>
+      <div class="developer-logo"><img src="assets/al-futtaim.png" alt="Al Futtaim"></div>
+      <div class="developer-logo"><img src="assets/LMD.jpg" alt="LMD"></div>  
+      <div class="developer-logo"><img src="assets/palm hills.png" alt="Palm Hills"></div>
+      <div class="developer-logo"><img src="assets/LAKEVIEW.png" alt="Lake View"></div>
+      <div class="developer-logo"><img src="assets/REDCON.png" alt="Redcon"></div>
+      <div class="developer-logo"><img src="assets/EMMAR.jpg" alt="Emaar"></div>
+    </div>
+  </section>
+
+  <!-- 08 — PROCESS -->
+  <section class="process">
+    <div class="process-header">
+      <div class="section-eyebrow">How It Works — For Companies & Brands</div>
+      <h2>The right space doesn't find itself.</h2>
+      <p>Our process for companies and brands — from brief to lease.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h4>Requirements Brief</h4>
+        <p>Space size, location, type, budget, and operational needs. We build the brief together so nothing gets
+          missed.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h4>Space Sourcing</h4>
+        <p>We search primary developer inventory and brokerage listings simultaneously — finding spaces that match on
+          every level.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h4>Visits & Negotiation</h4>
+        <p>We accompany you, flag the details that matter operationally, and negotiate terms on your behalf.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h4>Lease or Acquisition</h4>
+        <p>We close the deal cleanly — with full documentation and zero surprises on either side.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 — TESTIMONIALS PLACEHOLDER -->
+  <section class="testimonials">
+    <div class="placeholder-note">
+      <p>[ Testimonials section — 3 rotating client quotes, to be collected from current commercial and investor clients
+        ]</p>
+    </div>
+  </section>
+
+  <!-- 10 — PATHWAYS / FINAL CTA -->
+  <section class="pathways">
+    <div class="pathways-header">
+      <h2>Whatever stage you're at — a call is where it begins.</h2>
+    </div>
+    <div class="pathways-grid">
+      <div class="pathway-card featured">
+        <h4>You're a company looking for a space.</h4>
+        <p>The wrong office costs more than rent. We source, compare, and negotiate on your behalf — so you land in the
+          right space, on the right terms.</p>
+        <a href="#">Talk to us →</a>
+      </div>
+      <div class="pathway-card">
+        <h4>You're an investor looking to buy.</h4>
+        <p>Don't buy blind. Whether it's an administrative floor, retail unit, or commercial asset, primary or brokerage, our consultation process ensures your money moves in the right direction.</p>
+        <a href="#">Talk to us →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <span class="logo"><img src="assets/logo.webp" alt="Stays Logo"></span>
+        </div>
+        <p>Move. Choose. Stay.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li>Primary Commercial</li>
+          <li>Brokerage Commercial</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li>About</li>
+          <li>Coverage</li>
+          <li>Developer Network</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Visit</h5>
+        <ul>
+          <li>Building 289</li>
+          <li>Espaces — South Teseen</li>
+          <li>+20 100 226 8186</li>
+          <li>stays-egy.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Stays</span>
+      <span>One seamless experience across every step</span>
+    </div>
+  </footer>
+
+</body>
+
+</html>

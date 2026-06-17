@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stays — Contact Wireframe</title>
+<link rel="icon" href="logo.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --stays-blue: #0531C2;
+  --stays-orange: #FF4502;
+  --stays-cream: #F9F6EA;
+  --stays-light-blue: #6699FF;
+  --grey-100: #f5f5f5;
+  --grey-200: #e5e5e5;
+  --grey-300: #d4d4d4;
+  --grey-500: #737373;
+  --grey-700: #404040;
+  --black-900: #0a0a0a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { font-family: 'Inter', sans-serif; color: #111; line-height: 1.5; background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+section { position: relative; }
+
+/* NAV */
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: white; border-bottom: 1px solid var(--grey-200); position: sticky; top: 0; z-index: 50; }
+.logo { display: flex; align-items: center; text-decoration: none; }
+.logo img { height: 42px; width: auto; display: block; }
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a { text-decoration: none; color: #111; font-weight: 500; font-size: 14px; transition: color 0.2s; }
+.nav-links a:hover { color: var(--stays-blue); }
+.nav-links a.active { color: var(--stays-blue); font-weight: 600; }
+.nav-cta { background: var(--stays-blue); color: white !important; padding: 10px 22px; border-radius: 999px; font-weight: 600 !important; }
+.nav-cta:hover { background: #0426a0; }
+
+/* HERO — cream/clean */
+.hero { background: var(--stays-cream); padding: 120px 48px 100px; border-bottom: 1px solid var(--grey-200); }
+.hero-content { max-width: 1280px; margin: 0 auto; text-align: center; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 28px; color: var(--stays-blue); }
+.hero h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 800; line-height: 0.92; letter-spacing: -3px; text-transform: uppercase; color: var(--stays-blue); margin: 0 auto 32px; max-width: 1100px; }
+.hero p.lead { font-size: 19px; color: var(--grey-700); line-height: 1.55; max-width: 680px; margin: 0 auto; }
+
+/* PATHWAYS */
+.pathways { padding: 100px 48px; background: white; }
+.pathways-header { max-width: 1280px; margin: 0 auto 48px; }
+.pathways-header h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -1.5px; text-transform: uppercase; line-height: 1; }
+.section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 20px; }
+.pathways-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.pathway-card { background: white; border: 1.5px solid var(--grey-300); padding: 36px; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+.pathway-card:hover { border-color: var(--stays-blue); transform: translateY(-2px); }
+.pathway-card.featured { border-color: var(--stays-orange); background: rgba(255,69,2,0.04); }
+.pathway-card.featured:hover { background: rgba(255,69,2,0.08); }
+.pathway-card .num { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 24px; display: block; }
+.pathway-card.featured .num { color: var(--stays-orange); }
+.pathway-card h4 { font-size: 22px; font-weight: 800; margin-bottom: 16px; line-height: 1.2; letter-spacing: -0.4px; }
+.pathway-card p { font-size: 15px; color: var(--grey-700); line-height: 1.55; margin-bottom: 24px; }
+.pathway-card .pick { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--stays-blue); }
+.pathway-card.featured .pick { color: var(--stays-orange); }
+
+/* FORM */
+.form-section { padding: 120px 48px; background: var(--stays-cream); }
+.form-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+.form-intro h2 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -1.8px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 24px; }
+.form-intro p { font-size: 16px; color: var(--grey-700); line-height: 1.6; }
+.form-card { background: white; padding: 48px 40px; border-radius: 4px; border: 1px solid var(--grey-200); }
+.form-row { margin-bottom: 24px; }
+.form-row.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-row label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey-700); margin-bottom: 8px; }
+.form-row input, .form-row select, .form-row textarea {
+  width: 100%; padding: 14px 16px; border: 1.5px solid var(--grey-300); border-radius: 4px; font-family: inherit; font-size: 15px; color: #111; background: white; transition: border-color 0.2s;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: none; border-color: var(--stays-blue); }
+.form-row textarea { resize: vertical; min-height: 120px; }
+.form-row .req { color: var(--stays-orange); }
+.radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+.radio-group label { display: inline-flex; align-items: center; padding: 10px 18px; border: 1.5px solid var(--grey-300); border-radius: 999px; cursor: pointer; font-size: 13px; letter-spacing: 0.5px; text-transform: none; font-weight: 500; color: #111; transition: all 0.2s; margin: 0; }
+.radio-group label:hover { border-color: var(--stays-blue); }
+.radio-group input[type="radio"] { margin-right: 8px; }
+.form-submit { width: 100%; padding: 18px; background: var(--stays-blue); color: white; border: none; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 16px; }
+.form-submit:hover { background: #0426a0; }
+.form-privacy { font-size: 12px; color: var(--grey-500); margin-top: 16px; text-align: center; font-style: italic; }
+
+/* DIRECT CONTACT */
+.direct { padding: 120px 48px; background: white; }
+.direct-header { max-width: 1280px; margin: 0 auto 56px; text-align: center; }
+.direct-header h2 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; letter-spacing: -1.8px; text-transform: uppercase; line-height: 1; }
+.direct-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.direct-card { padding: 40px 32px; border-top: 4px solid var(--stays-blue); background: var(--grey-100); text-align: center; }
+.direct-card .icon-placeholder { width: 48px; height: 48px; margin: 0 auto 24px; background: var(--stays-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: 700; }
+.direct-card h4 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 16px; }
+.direct-card p { font-size: 16px; color: #111; line-height: 1.5; font-weight: 500; }
+.direct-card p.small { font-size: 14px; color: var(--grey-700); margin-top: 4px; }
+
+/* HOURS */
+.hours { padding: 80px 48px; background: var(--stays-cream); text-align: center; }
+.hours-content { max-width: 800px; margin: 0 auto; }
+.hours-content h3 { font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 32px; }
+.hours-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--stays-blue); border-bottom: 2px solid var(--stays-blue); }
+.hours-item { padding: 28px 16px; border-right: 1px solid var(--grey-300); }
+.hours-item:last-child { border-right: none; }
+.hours-item .day { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--grey-700); margin-bottom: 12px; }
+.hours-item .time { font-size: 17px; font-weight: 600; color: #111; }
+.hours-note { font-size: 12px; color: var(--grey-500); margin-top: 24px; font-style: italic; }
+
+/* MAP PLACEHOLDER */
+.map-section { padding: 0; background: var(--grey-100); position: relative; }
+.map-placeholder { width: 100%; height: 400px; background: linear-gradient(135deg, var(--grey-200) 0%, var(--grey-300) 100%); display: flex; align-items: center; justify-content: center; position: relative; border-top: 1px solid var(--grey-300); border-bottom: 1px solid var(--grey-300); }
+.map-placeholder::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,0.02) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(0,0,0,0.02) 12px 13px); }
+.map-pin { background: var(--stays-blue); color: white; padding: 16px 24px; border-radius: 999px; position: relative; z-index: 1; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 4px 20px rgba(5, 49, 194, 0.3); display: flex; align-items: center; gap: 12px; }
+.map-pin::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid var(--stays-blue); }
+.map-label { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.7); color: white; padding: 6px 14px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 2px; }
+
+/* OUTRO */
+.outro { padding: 100px 48px 80px; background: var(--stays-blue); color: white; text-align: center; }
+.outro .tagline { font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -2px; text-transform: uppercase; margin-bottom: 16px; }
+.outro p { font-size: 17px; opacity: 0.85; font-style: italic; }
+
+/* FOOTER */
+.footer { background: var(--black-900); color: white; padding: 60px 48px 32px; }
+.footer-content { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid #222; align-items: start; }
+.footer-brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.footer-logo-wrap { display: flex; align-items: center; gap: 16px; }
+.footer-logo-wrap .logo img { height: 32px; width: auto; filter: brightness(0) invert(1); }
+.footer-brand p { font-size: 15px; opacity: 0.6; font-weight: 500; }
+.footer-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; color: var(--stays-light-blue); }
+.footer-col li { list-style: none; font-size: 13px; margin-bottom: 10px; opacity: 0.65; }
+.footer-bottom { max-width: 1280px; margin: 28px auto 0; display: flex; justify-content: space-between; font-size: 11px; opacity: 0.4; letter-spacing: 1px; text-transform: uppercase; }
+
+.wf-close { position: absolute; top: 6px; right: 8px; cursor: pointer; background: none; border: none; color: white; opacity: 0.5; font-size: 14px; }
+
+@media (max-width: 1024px) {
+  .nav { padding: 16px 32px; } .nav-links { gap: 24px; }
+  .wf-annotation { left: 32px; }
+  .hero, .pathways, .form-section, .direct, .hours, .outro, .footer { padding-left: 32px; padding-right: 32px; }
+  .pathways-grid, .form-grid, .direct-grid, .hours-grid { grid-template-columns: 1fr; gap: 60px; }
+  .form-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .footer-content { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 56px; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 16px 24px; }
+  .wf-annotation { left: 24px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .hero, .pathways, .form-section, .direct, .hours, .outro, .footer { padding-left: 24px; padding-right: 24px; padding-top: 80px; padding-bottom: 80px; }
+  .hero h1 { font-size: 44px; }
+  .form-row.cols-2 { grid-template-columns: 1fr; }
+  .footer-content { grid-template-columns: 1fr; gap: 40px; }
+  .hours-item { border-right: none; border-bottom: 1px solid var(--grey-300); }
+  .hours-item:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <img src="assets/logo.webp" alt="Stays Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="#form" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- 01 — HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Get in Touch</div>
+    <h1>Two pathways.<br>One conversation.</h1>
+    <p class="lead">Tell us where you are, and we'll tell you what's next.</p>
+  </div>
+</section>
+
+<!-- 02 — PATHWAYS -->
+<section class="pathways">
+  <div class="pathways-header">
+    <div class="section-eyebrow">Pick Your Pathway</div>
+    <h2>Which one are you?</h2>
+  </div>
+  <div class="pathways-grid">
+    <div class="pathway-card featured">
+      <span class="num">Pathway 01</span>
+      <h4>I'm a company looking for a space.</h4>
+      <p>We'll source, compare, and negotiate on your behalf — across primary developer inventory and the secondary commercial market.</p>
+      <span class="pick">Select this →</span>
+    </div>
+    <div class="pathway-card">
+      <span class="num">Pathway 02</span>
+      <h4>I'm an investor looking to buy.</h4>
+      <p>Primary or brokerage, we'll guide you to the right commercial asset on the right terms.</p>
+      <span class="pick">Select this →</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — FORM -->
+<section class="form-section" id="form">
+  <div class="form-grid">
+    <div class="form-intro">
+      <div class="section-eyebrow">Start the Conversation</div>
+      <h2>Tell us about you.<br>We'll take it from there.</h2>
+      <p>Selected a pathway above? It will pre-fill below. We respond within one business day.</p>
+    </div>
+    <div class="form-card">
+      <div class="form-row cols-2">
+        <div>
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div>
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" placeholder="+20...">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-row">
+        <label>I am a <span class="req">*</span></label>
+        <select>
+          <option>— Select —</option>
+          <option>Company / Brand</option>
+          <option>Investor</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>What are you looking for? <span class="req">*</span></label>
+        <textarea placeholder="Tell us your goal, location preference, and timeline if you have one."></textarea>
+      </div>
+      <div class="form-row">
+        <label>Preferred Contact Method</label>
+        <div class="radio-group">
+          <label><input type="radio" name="contact" checked> WhatsApp</label>
+          <label><input type="radio" name="contact"> Phone Call</label>
+          <label><input type="radio" name="contact"> Email</label>
+        </div>
+      </div>
+      <button type="button" class="form-submit">Start the Conversation →</button>
+      <p class="form-privacy">Your information stays with us — and only with us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — DIRECT CONTACT -->
+<section class="direct">
+  <div class="direct-header">
+    <div class="section-eyebrow">Or Reach Us Directly</div>
+    <h2>The other ways to find us.</h2>
+  </div>
+  <div class="direct-grid">
+    <div class="direct-card">
+      <div class="icon-placeholder">📍</div>
+      <h4>Visit Us</h4>
+      <p>Building 289</p>
+      <p class="small">Espaces — South Teseen</p>
+      <p class="small">New Cairo, Egypt</p>
+    </div>
+    <div class="direct-card">
+      <div class="icon-placeholder">📞</div>
+      <h4>Call Us</h4>
+      <p>+20 100 226 8186</p>
+      <p class="small">WhatsApp & Phone</p>
+    </div>
+    <div class="direct-card">
+      <div class="icon-placeholder">✉</div>
+      <h4>Email Us</h4>
+      <p>hello@stays-egy.com</p>
+      <p class="small">[ confirm before publish ]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — HOURS -->
+<section class="hours">
+  <div class="hours-content">
+    <h3>When We're Available</h3>
+    <div class="hours-grid">
+      <div class="hours-item">
+        <div class="day">Sunday — Thursday</div>
+        <div class="time">10:00 AM — 7:00 PM</div>
+      </div>
+      <div class="hours-item">
+        <div class="day">Friday</div>
+        <div class="time">By Appointment</div>
+      </div>
+      <div class="hours-item">
+        <div class="day">Saturday</div>
+        <div class="time">By Appointment</div>
+      </div>
+    </div>
+    <p class="hours-note">[ Hours are placeholder — confirm before publishing ]</p>
+  </div>
+</section>
+
+<!-- 06 — MAP -->
+<section class="map-section">
+  <div class="map-placeholder">
+    <span class="map-label">[ Embedded Google Map — pin: Building 289, Espaces, South Teseen ]</span>
+    <div class="map-pin">📍 Stays HQ — South Teseen</div>
+  </div>
+</section>
+
+<!-- 07 — OUTRO -->
+<section class="outro">
+  <div class="tagline">Move. Choose. Stay.</div>
+  <p>One seamless experience across every step.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <span class="logo"><img src="assets/logo.webp" alt="Stays Logo"></span>
+      </div>
+      <p>Move. Choose. Stay.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul><li>Primary Commercial</li><li>Brokerage Commercial</li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul><li>About</li><li>Coverage</li><li>Developer Network</li><li>Contact</li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Visit</h5>
+      <ul><li>Building 289</li><li>Espaces — South Teseen</li><li>+20 100 226 8186</li><li>stays-egy.com</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Stays</span>
+    <span>One seamless experience across every step</span>
+  </div>
+</footer>
+
+</body>
+</html>

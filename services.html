@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stays — Services Wireframe</title>
+<link rel="icon" href="logo.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --stays-blue: #0531C2;
+  --stays-orange: #FF4502;
+  --stays-cream: #F9F6EA;
+  --stays-light-blue: #6699FF;
+  --grey-100: #f5f5f5;
+  --grey-200: #e5e5e5;
+  --grey-300: #d4d4d4;
+  --grey-500: #737373;
+  --grey-700: #404040;
+  --black-900: #0a0a0a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 150px; }
+body { font-family: 'Inter', sans-serif; color: #111; line-height: 1.5; background: #fff; -webkit-font-smoothing: antialiased; }
+section { position: relative; }
+
+/* NAV */
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: white; border-bottom: 1px solid var(--grey-200); position: sticky; top: 0; z-index: 50; }
+.logo { display: flex; align-items: center; text-decoration: none; }
+.logo img { height: 42px; width: auto; display: block; }
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a { text-decoration: none; color: #111; font-weight: 500; font-size: 14px; transition: color 0.2s; }
+.nav-links a:hover { color: var(--stays-blue); }
+.nav-links a.active { color: var(--stays-blue); font-weight: 600; }
+.nav-cta { background: var(--stays-blue); color: white !important; padding: 10px 22px; border-radius: 999px; font-weight: 600 !important; }
+.nav-cta:hover { background: #0426a0; }
+
+/* HERO */
+.hero { background: var(--stays-blue); color: white; padding: 110px 48px 90px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 18px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 18px), linear-gradient(180deg, #0426a0 0%, var(--stays-blue) 100%); }
+.hero-content { position: relative; max-width: 1280px; margin: 0 auto; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 28px; opacity: 0.85; }
+.hero h1 { font-size: clamp(44px, 6.5vw, 92px); font-weight: 800; line-height: 0.96; letter-spacing: -2.5px; text-transform: uppercase; margin-bottom: 32px; max-width: 1100px; }
+.hero p.lead { font-size: 19px; max-width: 720px; opacity: 0.92; line-height: 1.55; }
+
+/* IN-PAGE NAV */
+.service-nav { background: var(--black-900); color: white; padding: 20px 48px; position: sticky; top: 82px; z-index: 40; border-bottom: 1px solid #222; }
+.service-nav-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 32px; flex-wrap: wrap; align-items: center; }
+.service-nav-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.5; font-weight: 600; }
+.service-nav a { color: white; text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 16px; border-radius: 999px; opacity: 0.6; transition: all 0.2s; border: 1px solid transparent; }
+.service-nav a:hover { opacity: 1; color: var(--stays-orange); }
+.service-nav a.active { background: var(--stays-orange); opacity: 1; font-weight: 600; color: white; }
+
+/* SERVICE BLOCK */
+.service-block { padding: 100px 48px; }
+.service-block.bg-cream { background: var(--stays-cream); }
+.service-block.bg-white { background: white; }
+.service-block.bg-dark { background: var(--black-900); color: white; }
+.service-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+.service-meta { position: sticky; top: 160px; }
+.service-num-big { font-size: clamp(80px, 10vw, 140px); font-weight: 800; color: var(--stays-blue); line-height: 0.85; letter-spacing: -5px; margin-bottom: 16px; }
+.service-block.bg-dark .service-num-big { color: var(--stays-light-blue); }
+.service-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; background: var(--stays-blue); color: white; border-radius: 2px; margin-bottom: 16px; }
+.service-tag.featured { background: var(--stays-orange); }
+.service-tag.dark { background: var(--stays-light-blue); color: var(--black-900); }
+.service-content h2 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -1.8px; text-transform: uppercase; margin-bottom: 28px; }
+.service-content .lede { font-size: 18px; line-height: 1.6; color: var(--grey-700); margin-bottom: 40px; }
+.service-block.bg-dark .service-content .lede { color: rgba(255,255,255,0.85); }
+.service-content h4 { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--stays-blue); margin: 32px 0 16px; }
+.service-block.bg-dark .service-content h4 { color: var(--stays-light-blue); }
+.service-list { list-style: none; }
+.service-list li { padding: 12px 0; border-top: 1px solid var(--grey-300); font-size: 15px; line-height: 1.5; color: var(--grey-700); }
+.service-block.bg-dark .service-list li { border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+.service-list li:first-child { border-top: 1.5px solid var(--stays-blue); }
+.service-block.bg-dark .service-list li:first-child { border-top-color: var(--stays-light-blue); }
+.service-promise { font-style: italic; font-size: 18px; font-weight: 600; color: var(--stays-blue); padding: 24px 0; margin-top: 32px; border-top: 2px solid var(--stays-blue); border-bottom: 2px solid var(--stays-blue); line-height: 1.4; }
+.service-block.bg-dark .service-promise { color: var(--stays-light-blue); border-color: var(--stays-light-blue); }
+.service-promise.featured { color: var(--stays-orange); border-color: var(--stays-orange); }
+.service-cta { margin-top: 32px; }
+.service-cta a { display: inline-block; padding: 14px 28px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 999px; background: var(--stays-blue); color: white; transition: all 0.2s; }
+.service-cta a.featured { background: var(--stays-orange); }
+.service-block.bg-dark .service-cta a { background: var(--stays-light-blue); color: var(--black-900); }
+.service-cta a:hover { transform: translateY(-1px); }
+
+/* PROCESS */
+.process { padding: 120px 48px; }
+.process.bg-blue { background: var(--stays-blue); color: white; }
+.process.bg-cream { background: var(--stays-cream); }
+.process-header { max-width: 1280px; margin: 0 auto 56px; }
+.process-header h2 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; text-transform: uppercase; letter-spacing: -1.8px; line-height: 1; }
+.process-header .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 20px; }
+.process.bg-blue .section-eyebrow { color: rgba(255,255,255,0.7); }
+.process.bg-cream .section-eyebrow { color: var(--stays-blue); }
+.process-steps { max-width: 1280px; margin: 0 auto; display: grid; gap: 0; }
+.process-steps.cols-4 { grid-template-columns: repeat(4, 1fr); border-top: 2px solid white; }
+.process-steps.cols-5 { grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--stays-blue); }
+.process.bg-cream .process-steps.cols-4 { border-top-color: var(--stays-blue); }
+.process-step { padding: 32px 24px 24px 0; border-right: 1px solid rgba(255,255,255,0.2); padding-right: 24px; }
+.process.bg-cream .process-step { border-right-color: var(--grey-300); }
+.process-step:last-child { border-right: none; }
+.process-step .step-num { font-size: 48px; font-weight: 800; line-height: 1; margin-bottom: 24px; letter-spacing: -1.5px; }
+.process.bg-blue .process-step .step-num { color: white; }
+.process.bg-cream .process-step .step-num { color: var(--stays-blue); }
+.process-step h4 { font-size: 15px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.3px; }
+.process-step p { font-size: 13px; line-height: 1.6; opacity: 0.92; }
+.process.bg-cream .process-step p { color: var(--grey-700); opacity: 1; }
+
+/* COVERAGE */
+.coverage { padding: 100px 48px; background: white; }
+.coverage-header { max-width: 1280px; margin: 0 auto 56px; }
+.coverage-header h2 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; letter-spacing: -1.8px; text-transform: uppercase; line-height: 1; }
+.section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 20px; }
+.coverage-grid { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 64px; }
+.coverage h3 { font-size: 22px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--stays-blue); }
+.coverage h3.commercial { color: var(--stays-orange); border-bottom-color: var(--stays-orange); }
+.coverage ul { list-style: none; }
+.coverage li { font-size: 16px; padding: 13px 0; border-bottom: 1px solid var(--grey-200); color: var(--grey-700); font-weight: 500; }
+
+/* FINAL CTA */
+.final-cta { padding: 120px 48px; background: var(--stays-orange); color: white; text-align: center; }
+.final-cta h2 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -2.5px; text-transform: uppercase; line-height: 1; max-width: 1000px; margin: 0 auto 32px; }
+.btn { display: inline-block; padding: 16px 32px; font-weight: 600; font-size: 14px; letter-spacing: 0.4px; text-decoration: none; border-radius: 999px; transition: all 0.2s; }
+.btn-primary { background: white; color: var(--stays-orange); }
+.btn-primary:hover { transform: translateY(-1px); }
+
+/* FOOTER */
+.footer { background: var(--black-900); color: white; padding: 60px 48px 32px; }
+.footer-content { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid #222; align-items: start; }
+.footer-brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.footer-logo-wrap { display: flex; align-items: center; gap: 16px; }
+.footer-logo-wrap .logo img { height: 32px; width: auto; filter: brightness(0) invert(1); }
+.footer-brand p { font-size: 15px; opacity: 0.6; font-weight: 500; }
+.footer-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; color: var(--stays-light-blue); }
+.footer-col li { list-style: none; font-size: 13px; margin-bottom: 10px; opacity: 0.65; }
+.footer-bottom { max-width: 1280px; margin: 28px auto 0; display: flex; justify-content: space-between; font-size: 11px; opacity: 0.4; letter-spacing: 1px; text-transform: uppercase; }
+
+.wf-close { position: absolute; top: 6px; right: 8px; cursor: pointer; background: none; border: none; color: white; opacity: 0.5; font-size: 14px; }
+
+@media (max-width: 1024px) {
+  .nav { padding: 16px 32px; } .nav-links { gap: 24px; }
+  .wf-annotation { left: 32px; }
+  .hero, .service-block, .process, .coverage, .final-cta, .footer { padding-left: 32px; padding-right: 32px; }
+  .service-inner, .coverage-grid { grid-template-columns: 1fr; gap: 60px; }
+  .service-meta { position: static; }
+  .process-steps.cols-4, .process-steps.cols-5 { grid-template-columns: repeat(2, 1fr); border-top: 2px solid var(--stays-blue); }
+  .process-step { border-right: 1px solid var(--grey-300); border-bottom: 1px solid var(--grey-300); padding: 32px 0; }
+  .process-step:nth-child(2n) { border-right: none; }
+  .footer-content { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 56px; }
+  .service-nav { top: 74px; padding: 20px 32px; }
+  .service-nav-inner { gap: 16px; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 16px 24px; }
+  .wf-annotation { left: 24px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .hero, .service-block, .process, .coverage, .final-cta, .footer { padding-left: 24px; padding-right: 24px; padding-top: 80px; padding-bottom: 80px; }
+  .hero h1 { font-size: 44px; }
+  .process-steps.cols-4, .process-steps.cols-5 { grid-template-columns: 1fr; }
+  .process-step { border-right: none; }
+  .footer-content { grid-template-columns: 1fr; gap: 40px; }
+  .service-nav { top: 74px; padding: 16px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <img src="assets/logo.webp" alt="Stays Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- 01 — HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Our Services</div>
+    <h1>The right space.<br>The right terms.<br>The right deal.</h1>
+    <p class="lead">Two service lines across Egypt's primary and brokerage commercial markets — built around how clients actually need to operate.</p>
+  </div>
+</section>
+
+<!-- IN-PAGE NAV -->
+<nav class="service-nav">
+  <div class="service-nav-inner">
+    <span class="service-nav-label">Jump to:</span>
+    <a href="#primary-commercial" class="active">Primary Commercial</a>
+    <a href="#brokerage-commercial">Brokerage Commercial</a>
+  </div>
+</nav>
+
+<!-- 02 — PRIMARY COMMERCIAL -->
+<section class="service-block bg-white" id="primary-commercial">
+  <div class="service-inner">
+    <div class="service-meta">
+      <div class="service-num-big">01</div>
+      <span class="service-tag featured">Primary Commercial</span>
+    </div>
+    <div class="service-content">
+      <div class="section-eyebrow" style="color: var(--stays-orange);">Service 01 — Primary Commercial</div>
+      <h2>The space your business needs.<br>Sourced directly.</h2>
+      <p class="lede">We help businesses, brands, and investors find administrative offices, retail units, and commercial spaces directly from Egypt's leading developers. We evaluate the project, assess the potential for return, and ensure the space befits both the operational needs and the future plans of those we represent.</p>
+      <h4>What's Included</h4>
+      <ul class="service-list">
+        <li>Project evaluation and developer due diligence</li>
+        <li>Operational fit assessment — workflow, headcount, growth scenarios</li>
+        <li>ROI and yield analysis for commercial investment purchases</li>
+        <li>Direct developer negotiation on terms, payment plans, and customizations</li>
+        <li>End-to-end transaction management</li>
+      </ul>
+      <h4>Best For</h4>
+      <ul class="service-list">
+        <li>Companies looking for their first formal base</li>
+        <li>Established businesses relocating or expanding their footprint</li>
+        <li>Brands securing retail units in major developments</li>
+        <li>Corporate clients acquiring administrative floors or full buildings</li>
+      </ul>
+      <div class="service-promise featured">"The right space, built for how you actually operate."</div>
+      <div class="service-cta">
+        <a href="contact.html" class="featured">Brief us on your space →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — BROKERAGE COMMERCIAL -->
+<section class="service-block bg-cream" id="brokerage-commercial">
+  <div class="service-inner">
+    <div class="service-meta">
+      <div class="service-num-big">02</div>
+      <span class="service-tag featured">Brokerage Commercial</span>
+    </div>
+    <div class="service-content">
+      <div class="section-eyebrow" style="color: var(--stays-orange);">Service 02 — Brokerage Commercial</div>
+      <h2>The right commercial space.<br>Found and negotiated for you.</h2>
+      <p class="lede">We connect companies and brands with available commercial and administrative spaces across the secondary market. We represent our clients through every part of the process — sourcing, comparing, negotiating, and closing — so they arrive at the right space without carrying the weight of the search alone.</p>
+      <h4>What's Included</h4>
+      <ul class="service-list">
+        <li>Full-market sourcing across resale and rental commercial inventory</li>
+        <li>Side-by-side space comparison aligned to your brief</li>
+        <li>Lease and acquisition negotiation</li>
+        <li>Documentation and closing coordination</li>
+        <li>Owner and landlord relationship management</li>
+      </ul>
+      <h4>Best For</h4>
+      <ul class="service-list">
+        <li>Companies searching for ready-to-occupy commercial space</li>
+        <li>Brands evaluating across multiple submarkets</li>
+        <li>Businesses navigating commercial leases without internal real estate expertise</li>
+        <li>Investors acquiring commercial units in the secondary market</li>
+      </ul>
+      <div class="service-promise featured">"The right deal, without doing it alone."</div>
+      <div class="service-cta">
+        <a href="contact.html" class="featured">Start your search →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — PROCESS COMMERCIAL -->
+<section class="process bg-blue">
+  <div class="process-header">
+    <div class="section-eyebrow">Our Process — Commercial Clients</div>
+    <h2>The right space<br>doesn't find itself.</h2>
+  </div>
+  <div class="process-steps cols-4">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h4>Requirements Brief</h4>
+      <p>Space size, location, type, budget, and operational needs. We build the brief together so nothing gets missed.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h4>Space Sourcing</h4>
+      <p>We search primary developer inventory and brokerage listings simultaneously — finding spaces that match on every level.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h4>Visits & Negotiation</h4>
+      <p>We accompany you, flag the details that matter operationally, and negotiate terms on your behalf.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h4>Lease or Acquisition</h4>
+      <p>We close the deal cleanly — with full documentation and zero surprises on either side.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 — PROCESS INVESTORS -->
+<section class="process bg-cream">
+  <div class="process-header">
+    <div class="section-eyebrow">Our Process — Investor Clients</div>
+    <h2>From first conversation<br>to final decision.</h2>
+  </div>
+  <div class="process-steps cols-4">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h4>Discovery Call</h4>
+      <p>Tell us your budget, goal, and timeline. We listen before we recommend.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h4>Property Matching</h4>
+      <p>We shortlist options across primary and brokerage based on what actually fits your criteria.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h4>Visits & Comparison</h4>
+      <p>We take you through the options and tell you what we'd pick and why. No pressure. Just clarity.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h4>Transaction Management</h4>
+      <p>From first conversation to final decision, we stay in it with you — negotiations, paperwork, and coordination start to finish.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 — COVERAGE -->
+<section class="coverage">
+  <div class="coverage-header">
+    <div class="section-eyebrow">Our Reach</div>
+    <h2>Where we operate.</h2>
+  </div>
+  <div class="coverage-grid">
+    <div>
+      <h3 class="commercial">Commercial & Admin Coverage</h3>
+      <ul>
+        <li>New Cairo Business Districts</li>
+        <li>Sheikh Zayed Office Parks</li>
+        <li>New Capital Central Business District</li>
+        <li>North Coast Commercial Hubs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 — FINAL CTA -->
+<section class="final-cta">
+  <h2>You know the space you need.<br>We know how to get you there.</h2>
+  <a href="contact.html" class="btn btn-primary">Book a consultation →</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <span class="logo"><img src="assets/logo.webp" alt="Stays Logo"></span>
+      </div>
+      <p>Move. Choose. Stay.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul><li>Primary Commercial</li><li>Brokerage Commercial</li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul><li>About</li><li>Coverage</li><li>Developer Network</li><li>Contact</li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Visit</h5>
+      <ul><li>Building 289</li><li>Espaces — South Teseen</li><li>+20 100 226 8186</li><li>stays-egy.com</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Stays</span>
+    <span>One seamless experience across every step</span>
+  </div>
+</footer>
+
+<script>
+  // Simple active state for jump-to menu based on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.service-nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (window.pageYOffset >= (sectionTop - 200)) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      const href = link.getAttribute('href').substring(1);
+      if (current && href === current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
