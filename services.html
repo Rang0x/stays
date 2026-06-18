@@ -22,12 +22,14 @@
   --black-900: #0a0a0a;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 150px; }
-body { font-family: 'Inter', sans-serif; color: #111; line-height: 1.5; background: #fff; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: calc(var(--sticky-top, 0px) + var(--service-nav-height, 70px)); }
+body { font-family: 'Inter', sans-serif; color: #111; line-height: 1.5; background: #fff; -webkit-font-smoothing: antialiased; padding-top: var(--nav-height, 83px); }
+body.page-services { padding-top: 0; }
 section { position: relative; }
 
 /* NAV */
-.nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: white; border-bottom: 1px solid var(--grey-200); position: sticky; top: 0; z-index: 50; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: white; border-bottom: 1px solid var(--grey-200); position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 50; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav.nav-scroll-hidden { transform: translateY(-100%); }
 .logo { display: flex; align-items: center; text-decoration: none; }
 .logo img { height: 42px; width: auto; display: block; }
 .nav-links { display: flex; gap: 36px; align-items: center; }
@@ -36,9 +38,34 @@ section { position: relative; }
 .nav-links a.active { color: var(--stays-blue); font-weight: 600; }
 .nav-cta { background: var(--stays-blue); color: white !important; padding: 10px 22px; border-radius: 999px; font-weight: 600 !important; }
 .nav-cta:hover { background: #0426a0; }
+.nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0; border: none; background: transparent; cursor: pointer; flex-shrink: 0; }
+.nav-toggle span { display: block; width: 22px; height: 2px; margin: 0 auto; background: #111; border-radius: 1px; transition: transform 0.3s ease, opacity 0.3s ease; }
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-overlay { position: fixed; inset: 0; background: rgba(10,10,10,0.45); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease; z-index: 55; backdrop-filter: blur(2px); }
+.nav-overlay.open { opacity: 1; visibility: visible; }
+.nav-drawer { position: fixed; top: 0; right: 0; width: min(320px, 86vw); height: 100dvh; background: white; z-index: 60; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: -8px 0 40px rgba(0,0,0,0.12); display: flex; flex-direction: column; }
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--grey-200); }
+.nav-drawer-title { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--stays-blue); }
+.nav-drawer-close { width: 40px; height: 40px; border: none; background: var(--grey-100); border-radius: 50%; font-size: 24px; line-height: 1; color: var(--grey-700); cursor: pointer; transition: background 0.2s; }
+.nav-drawer-close:hover { background: var(--grey-200); }
+.nav-drawer-links { display: flex; flex-direction: column; padding: 24px; gap: 4px; }
+.nav-drawer-links a { text-decoration: none; color: #111; font-weight: 500; font-size: 18px; padding: 14px 16px; border-radius: 8px; opacity: 0; transform: translateX(16px); transition: background 0.2s, color 0.2s, opacity 0.3s ease, transform 0.3s ease; }
+.nav-drawer.open .nav-drawer-links a { opacity: 1; transform: translateX(0); }
+.nav-drawer.open .nav-drawer-links a:nth-child(1) { transition-delay: 0.05s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(2) { transition-delay: 0.1s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(3) { transition-delay: 0.15s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(4) { transition-delay: 0.2s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(5) { transition-delay: 0.25s; }
+.nav-drawer-links a:hover, .nav-drawer-links a.active { background: var(--grey-100); color: var(--stays-blue); }
+.nav-drawer-links .nav-drawer-cta { margin-top: 12px; background: var(--stays-blue); color: white !important; text-align: center; font-weight: 600 !important; border-radius: 999px; }
+.nav-drawer-links .nav-drawer-cta:hover { background: #0426a0; }
+body.nav-open { overflow: hidden; }
 
 /* HERO */
-.hero { background: var(--stays-blue); color: white; padding: 110px 48px 90px; position: relative; overflow: hidden; }
+.hero { background: var(--stays-blue); color: white; padding: calc(110px + var(--nav-height, 83px)) 48px 90px; position: relative; overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 18px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 18px), linear-gradient(180deg, #0426a0 0%, var(--stays-blue) 100%); }
 .hero-content { position: relative; max-width: 1280px; margin: 0 auto; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 28px; opacity: 0.85; }
@@ -46,7 +73,7 @@ section { position: relative; }
 .hero p.lead { font-size: 19px; max-width: 720px; opacity: 0.92; line-height: 1.55; }
 
 /* IN-PAGE NAV */
-.service-nav { background: var(--black-900); color: white; padding: 20px 48px; position: sticky; top: 82px; z-index: 40; border-bottom: 1px solid #222; }
+.service-nav { background: var(--black-900); color: white; padding: 20px 48px; position: sticky; top: var(--sticky-top, 0px); z-index: 40; border-bottom: 1px solid #222; transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .service-nav-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 32px; flex-wrap: wrap; align-items: center; }
 .service-nav-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.5; font-weight: 600; }
 .service-nav a { color: white; text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 16px; border-radius: 999px; opacity: 0.6; transition: all 0.2s; border: 1px solid transparent; }
@@ -59,7 +86,7 @@ section { position: relative; }
 .service-block.bg-white { background: white; }
 .service-block.bg-dark { background: var(--black-900); color: white; }
 .service-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
-.service-meta { position: sticky; top: 160px; }
+.service-meta { position: sticky; top: calc(var(--sticky-top, 0px) + var(--service-nav-height, 70px)); transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .service-num-big { font-size: clamp(80px, 10vw, 140px); font-weight: 800; color: var(--stays-blue); line-height: 0.85; letter-spacing: -5px; margin-bottom: 16px; }
 .service-block.bg-dark .service-num-big { color: var(--stays-light-blue); }
 .service-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; background: var(--stays-blue); color: white; border-radius: 2px; margin-bottom: 16px; }
@@ -151,23 +178,26 @@ section { position: relative; }
   .process-step:nth-child(2n) { border-right: none; }
   .footer-content { grid-template-columns: repeat(2, 1fr); }
   .hero h1 { font-size: 56px; }
-  .service-nav { top: 74px; padding: 20px 32px; }
+  .service-nav { padding: 20px 32px; }
   .service-nav-inner { gap: 16px; }
 }
 @media (max-width: 768px) {
   .nav { padding: 16px 24px; }
   .wf-annotation { left: 24px; }
+  .nav-links { gap: 10px; }
   .nav-links a:not(.nav-cta) { display: none; }
-  .hero, .service-block, .process, .coverage, .final-cta, .footer { padding-left: 24px; padding-right: 24px; padding-top: 80px; padding-bottom: 80px; }
+  .nav-toggle { display: flex; }
+  .nav-cta { padding: 10px 16px; font-size: 13px; }
+  .hero, .service-block, .process, .coverage, .final-cta, .footer { padding-left: 24px; padding-right: 24px; padding-top: calc(80px + var(--nav-height, 83px)); padding-bottom: 80px; }
   .hero h1 { font-size: 44px; }
   .process-steps.cols-4, .process-steps.cols-5 { grid-template-columns: 1fr; }
   .process-step { border-right: none; }
   .footer-content { grid-template-columns: 1fr; gap: 40px; }
-  .service-nav { top: 74px; padding: 16px 24px; }
+  .service-nav { padding: 16px 24px; }
 }
 </style>
 </head>
-<body>
+<body class="page-services">
 
 <nav class="nav">
   <a href="index.html" class="logo">
@@ -179,8 +209,25 @@ section { position: relative; }
     <a href="services.html" class="active">Services</a>
     <a href="contact.html">Contact</a>
     <a href="contact.html" class="nav-cta">Get in touch</a>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+<aside class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <div class="nav-drawer-header">
+    <span class="nav-drawer-title">Menu</span>
+    <button type="button" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="nav-drawer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="nav-drawer-cta">Get in touch</a>
+  </nav>
+</aside>
 
 <!-- 01 — HERO -->
 <section class="hero">
@@ -383,6 +430,74 @@ section { position: relative; }
 </footer>
 
 <script>
+(function () {
+  const nav = document.querySelector('.nav');
+  const serviceNav = document.querySelector('.service-nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const drawer = document.querySelector('.nav-drawer');
+  const overlay = document.querySelector('.nav-overlay');
+  const closeBtn = document.querySelector('.nav-drawer-close');
+  function setStickyTop() {
+    if (!nav) return;
+    const navHidden = nav.classList.contains('nav-scroll-hidden');
+    const top = navHidden ? 0 : nav.offsetHeight;
+    document.documentElement.style.setProperty('--sticky-top', top + 'px');
+    if (serviceNav) {
+      document.documentElement.style.setProperty('--service-nav-height', serviceNav.offsetHeight + 'px');
+    }
+  }
+  function setNavHeight() {
+    if (!nav) return;
+    document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+    setStickyTop();
+  }
+  setNavHeight();
+  window.addEventListener('resize', setNavHeight);
+  let lastY = window.scrollY;
+  let ticking = false;
+  function onScroll() {
+    if (!nav) return;
+    const y = window.scrollY;
+    if (document.body.classList.contains('nav-open')) {
+      nav.classList.remove('nav-scroll-hidden');
+    } else if (y <= 16) {
+      nav.classList.remove('nav-scroll-hidden');
+    } else if (y > lastY + 4) {
+      nav.classList.add('nav-scroll-hidden');
+    } else if (y < lastY - 4) {
+      nav.classList.remove('nav-scroll-hidden');
+    }
+    lastY = y;
+    setStickyTop();
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  if (!toggle || !drawer || !overlay) return;
+  function setOpen(open) {
+    toggle.classList.toggle('open', open);
+    drawer.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('nav-open', open);
+    if (open && nav) nav.classList.remove('nav-scroll-hidden');
+  }
+  toggle.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  overlay.addEventListener('click', () => setOpen(false));
+  drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  window.addEventListener('resize', () => {
+    setNavHeight();
+    if (window.innerWidth > 768) setOpen(false);
+  });
+})();
+
   // Simple active state for jump-to menu based on scroll
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.service-nav a');

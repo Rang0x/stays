@@ -23,11 +23,12 @@
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: hidden; }
-body { font-family: 'Inter', sans-serif; color: #111; line-height: 1.5; background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { font-family: 'Inter', sans-serif; color: #111; line-height: 1.5; background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-top: var(--nav-height, 83px); }
 section { position: relative; }
 
 /* NAV */
-.nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: white; border-bottom: 1px solid var(--grey-200); position: sticky; top: 0; z-index: 50; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: white; border-bottom: 1px solid var(--grey-200); position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 50; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav.nav-scroll-hidden { transform: translateY(-100%); }
 .logo { display: flex; align-items: center; text-decoration: none; }
 .logo img { height: 42px; width: auto; display: block; }
 .nav-links { display: flex; gap: 36px; align-items: center; }
@@ -36,6 +37,31 @@ section { position: relative; }
 .nav-links a.active { color: var(--stays-blue); font-weight: 600; }
 .nav-cta { background: var(--stays-blue); color: white !important; padding: 10px 22px; border-radius: 999px; font-weight: 600 !important; }
 .nav-cta:hover { background: #0426a0; }
+.nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0; border: none; background: transparent; cursor: pointer; flex-shrink: 0; }
+.nav-toggle span { display: block; width: 22px; height: 2px; margin: 0 auto; background: #111; border-radius: 1px; transition: transform 0.3s ease, opacity 0.3s ease; }
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-overlay { position: fixed; inset: 0; background: rgba(10,10,10,0.45); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease; z-index: 55; backdrop-filter: blur(2px); }
+.nav-overlay.open { opacity: 1; visibility: visible; }
+.nav-drawer { position: fixed; top: 0; right: 0; width: min(320px, 86vw); height: 100dvh; background: white; z-index: 60; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: -8px 0 40px rgba(0,0,0,0.12); display: flex; flex-direction: column; }
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--grey-200); }
+.nav-drawer-title { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--stays-blue); }
+.nav-drawer-close { width: 40px; height: 40px; border: none; background: var(--grey-100); border-radius: 50%; font-size: 24px; line-height: 1; color: var(--grey-700); cursor: pointer; transition: background 0.2s; }
+.nav-drawer-close:hover { background: var(--grey-200); }
+.nav-drawer-links { display: flex; flex-direction: column; padding: 24px; gap: 4px; }
+.nav-drawer-links a { text-decoration: none; color: #111; font-weight: 500; font-size: 18px; padding: 14px 16px; border-radius: 8px; opacity: 0; transform: translateX(16px); transition: background 0.2s, color 0.2s, opacity 0.3s ease, transform 0.3s ease; }
+.nav-drawer.open .nav-drawer-links a { opacity: 1; transform: translateX(0); }
+.nav-drawer.open .nav-drawer-links a:nth-child(1) { transition-delay: 0.05s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(2) { transition-delay: 0.1s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(3) { transition-delay: 0.15s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(4) { transition-delay: 0.2s; }
+.nav-drawer.open .nav-drawer-links a:nth-child(5) { transition-delay: 0.25s; }
+.nav-drawer-links a:hover, .nav-drawer-links a.active { background: var(--grey-100); color: var(--stays-blue); }
+.nav-drawer-links .nav-drawer-cta { margin-top: 12px; background: var(--stays-blue); color: white !important; text-align: center; font-weight: 600 !important; border-radius: 999px; }
+.nav-drawer-links .nav-drawer-cta:hover { background: #0426a0; }
+body.nav-open { overflow: hidden; }
 
 /* HERO — cream/clean */
 .hero { background: var(--stays-cream); padding: 120px 48px 100px; border-bottom: 1px solid var(--grey-200); }
@@ -93,7 +119,8 @@ section { position: relative; }
 .direct-header h2 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; letter-spacing: -1.8px; text-transform: uppercase; line-height: 1; }
 .direct-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .direct-card { padding: 40px 32px; border-top: 4px solid var(--stays-blue); background: var(--grey-100); text-align: center; }
-.direct-card .icon-placeholder { width: 48px; height: 48px; margin: 0 auto 24px; background: var(--stays-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: 700; }
+.direct-card .direct-icon { width: 48px; height: 48px; margin: 0 auto 24px; background: var(--stays-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.direct-card .direct-icon svg { width: 20px; height: 20px; display: block; stroke: #fff; fill: none; }
 .direct-card h4 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 16px; }
 .direct-card p { font-size: 16px; color: #111; line-height: 1.5; font-weight: 500; }
 .direct-card p.small { font-size: 14px; color: var(--grey-700); margin-top: 4px; }
@@ -104,12 +131,10 @@ section { position: relative; }
 .hours { padding: 80px 48px; background: var(--stays-cream); text-align: center; }
 .hours-content { max-width: 800px; margin: 0 auto; }
 .hours-content h3 { font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--stays-blue); margin-bottom: 32px; }
-.hours-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--stays-blue); border-bottom: 2px solid var(--stays-blue); }
-.hours-item { padding: 28px 16px; border-right: 1px solid var(--grey-300); }
-.hours-item:last-child { border-right: none; }
+.hours-grid { display: grid; grid-template-columns: 1fr; gap: 0; max-width: 480px; margin: 0 auto; border-top: 2px solid var(--stays-blue); border-bottom: 2px solid var(--stays-blue); }
+.hours-item { padding: 28px 16px; border-right: none; }
 .hours-item .day { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--grey-700); margin-bottom: 12px; }
 .hours-item .time { font-size: 17px; font-weight: 600; color: #111; }
-.hours-note { font-size: 12px; color: var(--grey-500); margin-top: 24px; font-style: italic; }
 
 /* MAP */
 .map-section { padding: 0; background: var(--grey-100); }
@@ -147,7 +172,10 @@ section { position: relative; }
 @media (max-width: 768px) {
   .nav { padding: 16px 24px; }
   .wf-annotation { left: 24px; }
+  .nav-links { gap: 10px; }
   .nav-links a:not(.nav-cta) { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-cta { padding: 10px 16px; font-size: 13px; }
   .hero, .pathways, .form-section, .direct, .hours, .outro, .footer { padding-left: 24px; padding-right: 24px; padding-top: 80px; padding-bottom: 80px; }
   .hero h1 { font-size: 44px; }
   .form-row.cols-2 { grid-template-columns: 1fr; }
@@ -170,8 +198,25 @@ section { position: relative; }
     <a href="services.html">Services</a>
     <a href="contact.html" class="active">Contact</a>
     <a href="#form" class="nav-cta">Get in touch</a>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+<aside class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <div class="nav-drawer-header">
+    <span class="nav-drawer-title">Menu</span>
+    <button type="button" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="nav-drawer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="#form" class="nav-drawer-cta">Get in touch</a>
+  </nav>
+</aside>
 
 <!-- 01 — HERO -->
 <section class="hero">
@@ -183,7 +228,7 @@ section { position: relative; }
 </section>
 
 <!-- 02 — PATHWAYS -->
-<section class="pathways">
+<!-- <section class="pathways">
   <div class="pathways-header">
     <div class="section-eyebrow">Pick Your Pathway</div>
     <h2>Which one are you?</h2>
@@ -202,7 +247,7 @@ section { position: relative; }
       <span class="pick">Select this →</span>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- 03 — FORM -->
 <section class="form-section" id="form">
@@ -267,20 +312,35 @@ section { position: relative; }
   </div>
   <div class="direct-grid">
     <div class="direct-card">
-      <div class="icon-placeholder">📍</div>
+      <div class="direct-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/>
+          <circle cx="12" cy="11" r="2"/>
+        </svg>
+      </div>
       <h4>Visit Us</h4>
       <p>Building 289</p>
       <p class="small">Espaces — South Teseen</p>
       <p class="small">New Cairo, Egypt</p>
     </div>
     <div class="direct-card">
-      <div class="icon-placeholder">📞</div>
+      <div class="direct-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+          <line x1="12" y1="17.5" x2="12.01" y2="17.5"/>
+        </svg>
+      </div>
       <h4>Call Us</h4>
       <p><a href="tel:+201002268186">+20 100 226 8186</a></p>
       <p class="small">WhatsApp & Phone</p>
     </div>
     <div class="direct-card">
-      <div class="icon-placeholder">✉</div>
+      <div class="direct-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="M3 7l9 6 9-6"/>
+        </svg>
+      </div>
       <h4>Email Us</h4>
       <p><a href="mailto:info@stays-egy.com">info@stays-egy.com</a></p>
     </div>
@@ -293,19 +353,11 @@ section { position: relative; }
     <h3>When We're Available</h3>
     <div class="hours-grid">
       <div class="hours-item">
-        <div class="day">Sunday — Thursday</div>
+        <div class="day">Work all weekdays</div>
         <div class="time">9:00 AM — 11:00 PM</div>
-      </div>
-      <div class="hours-item">
-        <div class="day">Friday</div>
-        <div class="time">By Appointment</div>
-      </div>
-      <div class="hours-item">
-        <div class="day">Saturday</div>
-        <div class="time">By Appointment</div>
+        <p class="hours-sub">Open all week · No holidays</p>
       </div>
     </div>
-    <p class="hours-note">[ Hours are placeholder — confirm before publishing ]</p>
   </div>
 </section>
 
@@ -349,6 +401,62 @@ section { position: relative; }
 </footer>
 
 <script>
+(function () {
+  const nav = document.querySelector('.nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const drawer = document.querySelector('.nav-drawer');
+  const overlay = document.querySelector('.nav-overlay');
+  const closeBtn = document.querySelector('.nav-drawer-close');
+  function setNavHeight() {
+    if (!nav) return;
+    document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+  }
+  setNavHeight();
+  window.addEventListener('resize', setNavHeight);
+  let lastY = window.scrollY;
+  let ticking = false;
+  function onScroll() {
+    if (!nav) return;
+    const y = window.scrollY;
+    if (document.body.classList.contains('nav-open')) {
+      nav.classList.remove('nav-scroll-hidden');
+    } else if (y <= 16) {
+      nav.classList.remove('nav-scroll-hidden');
+    } else if (y > lastY + 4) {
+      nav.classList.add('nav-scroll-hidden');
+    } else if (y < lastY - 4) {
+      nav.classList.remove('nav-scroll-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  if (!toggle || !drawer || !overlay) return;
+  function setOpen(open) {
+    toggle.classList.toggle('open', open);
+    drawer.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('nav-open', open);
+    if (open && nav) nav.classList.remove('nav-scroll-hidden');
+  }
+  toggle.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  overlay.addEventListener('click', () => setOpen(false));
+  drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  window.addEventListener('resize', () => {
+    setNavHeight();
+    if (window.innerWidth > 768) setOpen(false);
+  });
+})();
+
 (function () {
   const form = document.getElementById('contact-form');
   if (!form) return;
